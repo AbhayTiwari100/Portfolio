@@ -1,0 +1,30 @@
+"""
+===============================================================================
+ MANI AI  -  backend for Abhay Tiwari's portfolio website   (FastAPI + Groq)
+===============================================================================
+
+ HOW TO RUN
+   1. pip install -r requirements.txt
+   2. Copy ".env.example" to ".env" and paste your GROQ_API_KEY   <- the only thing you must do
+   3. uvicorn main:app --reload --port 8000
+   4. Open http://127.0.0.1:8000  (this file also serves index.html if it sits next to it)
+
+ HOW THE WEBSITE TALKS TO THIS FILE (already connected, nothing to change in index.html)
+   Website sends :  POST /chat   {"message": "...", "history": [{"role": "...", "content": "..."}]}
+   Backend sends :  {"reply": "..."}
+
+ WHAT YOU WILL EDIT LATER (search for the section numbers below)
+   SECTION 2  -> your information (skills, projects, education, links ...)
+   SECTION 3  -> the fixed messages Mani shows (greeting, refusals)
+   SECTION 1  -> model name, limits, allowed website address
+
+ HOW MANI STAYS HONEST (no hallucination, no off-topic answers)
+   Layer 1  Guards     : obvious prompt-injection / "write code" requests are refused
+                         locally, without even calling the AI.
+   Layer 2  Prompt     : the AI may use ONLY the facts in SECTION 2 and must reply with
+                         a secret keyword when it can't answer.
+   Layer 3  Validation : the backend checks the AI's reply. Keywords are turned into
+                         the fixed messages from SECTION 3, and any reply containing
+                         code is thrown away.
+===============================================================================
+"""
